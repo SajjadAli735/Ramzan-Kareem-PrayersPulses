@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌙 Ramzan Kareem | PrayerPulse</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+
+      body {
+        background: radial-gradient(circle at top, #0b0c1a, #1a1c2b, #0f2037);
+        color: white;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* 🌙 HERO */
+      .hero {
+        text-align: center;
+        margin-top: 40px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* 🌙 Crescent Moon */
+      .moon-center {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fff, #ddd);
+        position: relative;
+        box-shadow:
+          0 0 40px rgba(255, 255, 255, 0.4),
+          0 0 80px rgba(0, 255, 204, 0.3);
+      }
+
+      .moon-center::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 25px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: #0b0c1a;
+      }
+
+      /* ✨ Title */
+      .hero h1 {
+        font-size: 2.3rem;
+        color: #00ffcc;
+        text-shadow: 0 0 15px #00ffcc;
+      }
+
+      .tagline {
+        color: #ccc;
+        margin-bottom: 20px;
+      }
+
+      /* 📍 Inputs */
+      .input-box {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      input {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        width: 200px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: 0.3s;
+      }
+
+      input:focus {
+        outline: none;
+        border: 1px solid #00ffcc;
+        box-shadow: 0 0 10px #00ffcc;
+      }
+
+      /* 📦 Center Card Container */
+      .card-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+      }
+
+      /* 🌟 MAIN SINGLE CARD */
+      .main-card {
+        width: 340px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 0 30px rgba(0, 255, 204, 0.25);
+        border: 1px solid rgba(0, 255, 204, 0.3);
+        animation: fadeIn 0.4s ease-in-out;
+      }
+
+      /* Card Title */
+      .main-card h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #00ffcc;
+        text-shadow: 0 0 10px #00ffcc;
+      }
+
+      /* Each Row */
+      .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      .row:last-child {
+        border-bottom: none;
+      }
+
+      .row:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Time Style */
+      .time {
+        color: #00ffcc;
+        font-weight: bold;
+      }
+
+      /* Active Prayer Highlight */
+      .active {
+        background: rgba(0, 255, 136, 0.25);
+        box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+      }
+
+      /* ⭐ Stars */
+      #stars {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite alternate;
+      }
+
+      @keyframes twinkle {
+        0% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1.5);
+        }
+      }
+
+      /* Fade Animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- 🌌 Stars -->
+    <div id="stars"></div>
+
+    <!-- 🌙 Hero Section -->
+    <div class="hero">
+      <div class="moon-center"></div>
+
+      <h1>Ramzan Kareem</h1>
+      <p class="tagline">Sehri • Iftar • Prayer Timings</p>
+
+      <div class="input-box">
+        <input type="text" id="cityName" placeholder="City (e.g. Karachi)" />
+        <input
+          type="text"
+          id="countryName"
+          placeholder="Country (e.g. Pakistan)"
+        />
+      </div>
+    </div>
+
+    <!-- ⏰ Cards -->
+    <div id="rozaTime" class="card-container"></div>
+
+    <script src="app.js"></script>
+
+    <!-- ⭐ Stars generator -->
+    <script>
+      let starsContainer = document.getElementById("stars");
+      for (let i = 0; i < 70; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.width = star.style.height = Math.random() * 3 + 2 + "px";
+        star.style.animationDuration = 1 + Math.random() * 2 + "s";
+        starsContainer.appendChild(star);
+      }
+    </script>
+  </body>
+</html>
